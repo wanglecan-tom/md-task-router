@@ -73,14 +73,76 @@ Claude Code running the task-check skill
 
 ## Requirements
 
+### For ChatGPT Codex (manual mode, recommended)
+
+- A git repo/workspace containing `task-board.md`
+- ChatGPT Codex (Web or IDE) that can read and edit repository files
+- No `claude` command required
+
+### For Claude auto-watcher mode (optional)
+
 - **macOS** with Homebrew (Linux instructions below)
 - **`fswatch`** — `brew install fswatch`
 - **[Claude Code CLI](https://docs.claude.com/en/docs/claude-code)** on your `PATH`
-- A text workspace directory that contains a `task-board.md` file
+
+### Claude Code CLI optional
+
+The original auto-watcher flow still works and is kept in this repo, but
+it is **optional**. You can use this project with ChatGPT Codex without
+installing Claude Code CLI.
+
+If you want the original background automation, then install
+**[Claude Code CLI](https://docs.claude.com/en/docs/claude-code)** and
+follow the Claude-specific install steps below.
+
+---
+
+## Using with ChatGPT Codex
+
+This mode does **not** depend on `claude` CLI. You use `task-board.md` as
+the control plane and manually trigger execution from Codex.
+
+1. Ensure your repo has `task-board.md` (you can copy the root template from this repo).
+2. Open `prompts/codex-task-check.md` and paste it into Codex.
+3. Ask Codex to process the board.
+4. Codex will process exactly **one** `ready` task per run and update
+   statuses using only:
+   - `ready`
+   - `in_progress`
+   - `done`
+   - `blocked`
+
+If you use **ChatGPT Codex Web**, you can do this entirely in chat + repo
+file edits; you do not need to run any local shell commands.
+
+Full beginner tutorial: `docs/codex-workflow.md`.
 
 ---
 
 ## Install
+
+### One-command quick install (recommended)
+
+```bash
+# Clone and enter repo.
+git clone https://github.com/{you}/md-task-router.git ~/code/md-task-router
+cd ~/code/md-task-router
+
+# Run quick setup for Codex mode (defaults to ~/notes if not provided).
+bash bin/quick-install.sh ~/notes
+```
+
+What this does:
+- Creates `task-board.md` from the Codex template if missing
+- Prepares manual Codex workflow only (no Claude dependency)
+
+If you also want the original Claude auto-watcher mode:
+
+```bash
+bash bin/quick-install.sh ~/notes --enable-claude
+```
+
+### Manual install (Claude auto-watcher mode, optional)
 
 ```bash
 # 1. Clone this repo.
@@ -99,11 +161,11 @@ export WORKSPACE_ROOT=~/notes
 #    something like io.github.yourusername.md-task-router if you prefer.
 export LABEL_PREFIX=io.github.yourusername.md-task-router
 
-# 5. Install the `task-check` skill into Claude Code.
+# 5. (Claude optional) Install the `task-check` skill into Claude Code.
 mkdir -p ~/.claude/skills/task-check
 cp skill/SKILL.md ~/.claude/skills/task-check/SKILL.md
 
-# 6. Render and load the launchd agents.
+# 6. (Claude optional) Render and load the launchd agents.
 bash bin/install.sh
 ```
 
