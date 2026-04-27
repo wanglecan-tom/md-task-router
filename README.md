@@ -144,6 +144,9 @@ bash bin/quick-install.sh ~/notes --enable-claude
 
 ### Manual install (Claude auto-watcher mode, optional)
 
+This is the **original project install path** (watcher + launchd + Claude CLI),
+kept intact and now explicitly marked optional.
+
 ```bash
 # 1. Clone this repo.
 git clone https://github.com/{you}/md-task-router.git ~/code/md-task-router
