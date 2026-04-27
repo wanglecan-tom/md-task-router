@@ -82,6 +82,24 @@ Claude Code running the task-check skill
 
 ## Install
 
+### One-command quick install (recommended)
+
+```bash
+# Clone and enter repo.
+git clone https://github.com/{you}/md-task-router.git ~/code/md-task-router
+cd ~/code/md-task-router
+
+# Run quick setup (defaults to ~/notes if not provided).
+bash bin/quick-install.sh ~/notes
+```
+
+What this does:
+- Creates `task-board.md` from `sample/task-board.md` if missing
+- Installs the `task-check` skill to `~/.claude/skills/task-check`
+- On macOS, validates `fswatch` and runs `bin/install.sh` to load launchd agents
+
+### Manual install
+
 ```bash
 # 1. Clone this repo.
 git clone https://github.com/{you}/md-task-router.git ~/code/md-task-router
